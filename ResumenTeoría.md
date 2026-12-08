@@ -102,4 +102,54 @@
     * Se puede definir un método equals, que nos dice que si la variable de instancia "DNI" de una persona X es igual a la variable de instancia DNI de una persona Y, entonces el método equals devuelve true.
     * Ambos objetos son "iguales", pero su identidad sigue siendo distinta.
 
+# Diseño (TO-DO)
 
+# Relaciones objetosas
+
+## ¿Qué significa que un objeto conoce a otro?
+
+* Tiene una referencia en una variable de instancia (relación duradera)
+* Le llega una referencia como parámetro (relación temporal)
+* Lo crea (relación temporal/duradera)
+* Lo obtiene enviando mensajes a otros que conoce (relación temporal)
+
+## ¿Por qué motivos un objeto conoce a otro?
+
+* Es su responsabilidad mantener a ese otro objeto en el sistema (tiene un, conoce a).
+* Necesita delegarle trabajo (enviarle mensajes)
+
+## this
+
+* Es una pseudo-variable, cuyo valor no se puede cambiar manualmente. Apunta al objeto que ejecuta el método (receptor del mensaje que resultó en la ejecución del método),
+* También se usa para desambiguar nombres de parámetros de nombres de variables de instancias (como en los constructores).
+
+## Tipos
+
+* Java tiene tipado estático fuertemente tipado.
+    * Se debe declarar un tipo a cada variable.
+    * El compilador chequea la correctitud del programa respecto a tipos.
+* El tipo de una variable es lo que se escribe en su declaración en el momento que se crea la variable.
+    * `Persona p = new Cliente();`
+    * El **tipo** de p es Persona, no importa que se le haya asignado un cliente. El tipo de una variable nunca cambia.
+* Cuando declaramos el tipo de una variable, el compilador controla que solo “enviemos a esa variable” mensajes acordes a ese tipo. En el ejemplo anterior, el compilador solo permite enviar a través de `p` los mensajes cuyas firmas estén declaradas en `Persona`.
+* Cuando asignamos un objeto a una variable, el compilador controla que su clase sea “compatible” con el tipo de la variable.
+    * En el ejemplo anterior, si Cliente es subclase de Persona (o la implementa si fuese una interfaz), no habría ningún error de compilación. Si ambos tipos no tuviesen relación, habría un error.
+* Si queremos definir un tipo, agregándole implementación, debemos crear una clase. Si solo queremos crear un tipo que entienda una colección de firmas de métodos, sin importar su implementación, debemos crear una interfaz.
+
+## Polimorfismo
+
+* Objetos de distintas clases son polimórficos con respecto a un mensaje, si todos lo entienden, aun cuando cada uno lo implemente de un modo diferente.
+* Polimorfismo implica:
+    * Un mismo mensaje se puede enviar a objetos de distinta clase.
+    * Objetos de distinta clase “podrían” ejecutar métodos diferentes en respuesta a un mismo mensaje. En la práctica esto se ve como 2 métodos con la misma firma y distinto código.
+* Cuando dos clases Java implementan una interfaz, se vuelven polimórficas respecto a los métodos de la interfaz.
+
+### Ventajas del polimorfismo
+
+• Permite repartir mejor las responsabilidades (delegar).
+• Desacopla objetos y mejora la cohesión (cada cual hace lo suyo).
+• Concentra cambios (reduce el impacto de los cambios).
+• Permite extender sin modificar (agregando nuevos objetos).
+• Lleva a código más genérico y objetos reutilizables.
+• Nos permite programar por protocolo, no por implementación.
+* Evita preguntar por el tipo del objeto (`if instanceof`) 
