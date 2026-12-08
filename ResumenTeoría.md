@@ -152,4 +152,59 @@
 • Permite extender sin modificar (agregando nuevos objetos).
 • Lleva a código más genérico y objetos reutilizables.
 • Nos permite programar por protocolo, no por implementación.
-* Evita preguntar por el tipo del objeto (`if instanceof`) 
+* Evita preguntar por el tipo del objeto (`if instanceof`)
+
+# Herencia
+
+## La prueba "es-un" y el principio de sustitución
+
+* Es una manera intuitiva de darse cuenta si una clase debería o no heredar de otra
+* Su versión más precisa es el principio de sustitución de Liskov:
+    * Si en un programa estamos usando un objeto de una clase X, pero lo reemplazamos por un objeto de cualquiera de las subclases de X, no debería romperse nada.
+
+## super
+
+* Es una pseudo-variable, igual que this.
+* Funciona igual que this, es decir, sirve para que el objeto se mande mensajes a sí mismo. La única diferencia es la manera en la que se realiza la búsqueda de métodos.
+    * Con this, la búsqueda empieza en la clase de la que es instancia el objeto receptor.
+    * Con super, la búsqueda empieza una clase por encima de donde está escrito el super.
+* En los constructores se usa también para reutilizar comportamiento de otro constructor. Esto es particular de Java, ya que en este lenguaje no se heredan los constructores.
+
+## Especialización y generalización
+
+* Sacar Cuadrado de Figura sería especialización
+* Sacar Figura de Cuadrado y Círculo sería generalización. Suele llevar a una clase abstracta.
+
+## Situaciones de herencia
+
+### Situaciones deseadas
+
+* Subclasificar para especializar
+    * Ambas clases concretas
+    * La subclase extiende métodos de la superclase para especializarlos, usando super.
+* Herencia para especificar
+    * La superclase es abstracta, y tiene métodos concretos y abstractos
+    * La subclase implementa los métodos abstractos.
+* Subclasificar para extender
+    * La subclase agrega nuevos métodos que no están en la superclase. Esta última puede ser abstracta o concreta.
+
+### Situaciones no deseadas
+
+* Heredar para construir
+    * Hereda comportamiento y estructura, pero cambia el tipo (no-es-un).
+    * Un ejemplo sería una pila que hereda de una lista.
+    * Si es posible, reemplazar por composición (componer para construir).
+* Subclasificar para generalizar (no es lo mismo que generalización)
+    * Sucede cuando se crea una subclase que resulta más general que su clase padre. Redefine métodos del padre para aceptar casos más amplios o quitar restricciones.
+* Subclasificar para limitar
+    * La subclase reimplementa un método para que este deje de funcionar / limitarlo. 
+    * Solo tiene sentido si no puedo reordenar la jerarquía (para especializar)
+* Herencia indecisa (subclasificación por varianza)
+    * Se tiene 2 clases hermanas, pero se usa una como padre de otra en vez de generalizar.
+
+## Resumen de asignación de tipos y method lookup
+|  En compilación |  En ejecución |
+|---|---|
+|  Cada variable tiene un tipo. Se define en su declaración |  Cada objeto es instancia de una clase (eso nunca cambia). Se define al hacer new Clase() |
+|  En cada asignación se chequea que el tipo del valor (derecha) sea el mismo o un subtipo del de la variable (izquierda) |  Cuando el objeto recibe un mensaje, el método se comienza a buscar en su clase (binding dinámico). La única excepción es el super. |
+|  En cada envío de mensaje se chequea que el tipo de la variable incluya la firma del mensaje |  El tipo de la variable que apunta al objeto "no importa" |
