@@ -208,3 +208,72 @@
 |  Cada variable tiene un tipo. Se define en su declaración |  Cada objeto es instancia de una clase (eso nunca cambia). Se define al hacer new Clase() |
 |  En cada asignación se chequea que el tipo del valor (derecha) sea el mismo o un subtipo del de la variable (izquierda) |  Cuando el objeto recibe un mensaje, el método se comienza a buscar en su clase (binding dinámico). La única excepción es el super. |
 |  En cada envío de mensaje se chequea que el tipo de la variable incluya la firma del mensaje |  El tipo de la variable que apunta al objeto "no importa" |
+
+## Visibilidad
+
+* El ocultamiento de información favorece el bajo acoplamiento.
+* Las variables de instancia son siempre privadas.
+    * Si en una subclase, para extender o especializar, dependo de ese conocimiento, cambio la visibilidad de mis variables a *"protected"*
+* En el paradigma OO, una variable protegida puede ser accedida por su clase y sus subclases. Sin embargo, en java, una variable puede ser accedida por su clase, sus subclases, y cualquier otra clase que esté ubicada en el mismo paquete (*package*).
+
+# Testing
+
+* Es asegurarse de que el programa:
+    * Hace lo que se espera
+    * Lo hace como se espera que lo haga
+    * No falla
+
+## ¿De qué tipo son los tests que usamos en OO1?
+
+* Tests funcionales.
+    * Porque testean requerimientos funcionales.
+* Tests automatizados.
+    * No requieren interacción del programador. Es algo que se ejecuta. Es parte del software y un indicador de su calidad.
+* Tests de unidad
+    * Cada test es sobre una parte mínima del programa. En el caso de objetos, la unidad es el método.
+
+## Tests de unidad
+
+* Hacer un test de unidad en POO consiste en:
+    * El objeto se define con cierto estado interno.
+    * El objeto, cuando recibe un mensaje para ejecutar un método, recibe también parámetros.
+    * Dadas las 2 condiciones descritas, deberíamos saber tanto el valor esperado de retorno del método como el estado interno esperado del objeto (posterior a la ejecución del método).
+
+## Funcionamiento de un Test en jUnit
+
+1. Se listan todos los métodos marcados como @Test de todas las clases.
+2. Se elige uno de los test, por ejemplo `calcularEdadTest()` de la clase `PersonaTest`.
+3. Se hace `p = new PersonaTest()` (p es un nombre de ejemplo). Esto garantiza la independencia entre test, ya que se crea una nueva instancia por cada @Test.
+4. Se ejecuta el @BeforeEach de `PersonaTest`.
+5. Al objeto instanciado guardado en `p`, se le envía el mensaje `p.calcularEdadTest()`.
+6. Se ejecuta el @AfterEach.
+7. Vuelve al paso 2 (ya no va a elegir el mismo test).
+* Como nota, el método `assertEquals` es *static* porque funciona como un procedimiento de un lenguaje estructurado. No es un envío de mensaje a un objeto.
+
+## Cobertura
+
+* Para saber cuan completos/integrales son nuestros tests – podemos medirlo de distintas formas:
+    * Clases cubiertas, métodos cubiertos, líneas cubiertas.
+    * Condicionales (ver que se ejecutaron con true y false).
+    * Caminos/branches (ver si pasó por todos lados).
+* Como escribir y mantener tests requiere esfuerzo no siempre maximizamos su cobertura. En general, solo elegimos testear métodos que tienen cierta complejidad, evitando testear cosas como *getters*, *setters* y constructores simples. Aunque cabe aclarar que la complejidad de un método es algo subjetivo.
+
+## ¿Qué casos de prueba elegir?
+
+* Un caso de prueba (o condiciones de test) es un conjunto de valores del estado interno del objeto y de parámetros que recibe en el mensaje.
+* Como no podemos probar absolutamente todos los casos de prueba posibles, los seleccionamos usando las estrategias de particiones de equivalencia y valores de borde con tres valores.
+
+### Particiones de equivalencia
+
+* Una partición de equivalencia es un conjunto de casos que prueban lo mismo o revelan el mismo bug.
+* Asumo que si un ejemplo de una partición pasa el test, los otros también lo harán. Elijo uno.
+* Si se trata de valores en un rango, tomo un caso dentro y uno por fuera en cada lado del rango.
+
+### Valores de borde con tres valores
+
+* Cuando tenemos un rango de valores, tomamos los bordes y sus vecinos inmediatos válidos como casos de prueba.
+* Por ejemplo, si tenemos un robot que puede estar en posiciones del 0 al 100:
+    * Testeamos 0 y 100, porque son los bordes
+    * Los vecinos inmediatos del 0 son el -1 y el 1. Tomamos el 1 ya que es el único válido
+    * Los vecinos inmediatos del 100 son el 99 y el 101. Tomamos el 99 ya que es el único válido
+* Cabe destacar que los valores elegidos dependen del método que se esté probando. Por ejemplo en este caso, para el método `goForwards()` usaríamos el 99 y el 100, y para el `goBackwards()` el 0 y el 1. No tendría sentido probar el `goForwards()` con 0 o 1, porque esos valores comparten la partición de equivalencia que ya se probó con el 99.
