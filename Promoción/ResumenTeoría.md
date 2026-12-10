@@ -1,3 +1,5 @@
+# OO1
+
 # Motivación de la POO
 
 ## Abstracción
@@ -313,4 +315,43 @@ function Auto(marca, modelo){
   ```
 * Ahora, cuando creamos un auto como por ejemplo: `const auto2 = new Auto("FIAT", "Palio")`
 * auto2 tiene como prototipo a un objeto que conoce el método `getMarcaYModelo`, por lo que auto2 también lo entiende. De hecho, cualquier objeto creado con la función constructora definida lo va a entender, porque .prototype es una propiedad de la función constructora. Esto incluye a `auto1`, creado antes de modificar `.prototype`, ya que `.__proto__` en auto1 es un puntero al prototipo guardado en `.prototype`.
+
+# Diseño
+
+## Modelo de dominio
+
+* Técnicas para identificar clases en un dominio:
+|  Categoría de Clase Conceptual  |  Ejemplos |
+|---|---|
+|  Objeto físico o tangible |  Libro impreso  |
+|  Especificación de una cosa |  Especificación del producto, descripción  |
+|  Lugar |  Tienda |
+|  Transacción |  Compra, pago, cancelación  |
+|  Roles de la gente |  Cliente |
+|  Contenedor de cosas |  Catálogo de libros, Carrito, Avión  |
+|  Cosas en un contenedor |  Libro, Artículo, Pasajero  |
+|  Otros sistemas |  Sistema de facturación de AFIP |
+|  Hechos |  cancelación, venta, pago |
+|  Reglas y políticas |  Política de cancelación |
+|  Registros financieros/laborales  |  Factura/ Recibo de compra |
+|  Manuales, documentos |  Reglas de cancelación, cambios de categoría de cliente |
+
+* Técnicas para identificar asociaciones entre clases en un dominio:
+|  Categoría |  Ejemplo |
+|---|---|
+|  A es una parte física de B |  Avión – Butaca / Asiento |
+|  A es una parte lógica de B |  Etapa de vuelo - Vuelo |
+|  A está físicamente contenido en B |  Pasajero - Avión |
+|  A está lógicamente contenido en B |  Libro - Catálogo |
+|  A es una descripción para B |  EspecificaciónDeProducto - Libro |
+|  A es un miembro de B |  Piloto - Aerolínea |
+|  A usa o maneja a B |  Cliente - Carrito |
+|  A se comunica con B |  Cliente - Librería |
+|  A está relacionado con la transacción B |  Cliente - Pago // Cliente - Agregar al carrito |
+|  A es una transacción relacionada con otra transacción B |  Pago - Compra |
+|  A es dueño de B |  Cliente - Carrito |
+
+
+
+
 
