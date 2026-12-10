@@ -277,3 +277,40 @@
     * Los vecinos inmediatos del 0 son el -1 y el 1. Tomamos el 1 ya que es el único válido
     * Los vecinos inmediatos del 100 son el 99 y el 101. Tomamos el 99 ya que es el único válido
 * Cabe destacar que los valores elegidos dependen del método que se esté probando. Por ejemplo en este caso, para el método `goForwards()` usaríamos el 99 y el 100, y para el `goBackwards()` el 0 y el 1. No tendría sentido probar el `goForwards()` con 0 o 1, porque esos valores comparten la partición de equivalencia que ya se probó con el 99.
+
+# Prototipos
+
+* Es una manera de programar con objetos, pero sin clases.
+* En general, se crea un objeto "prototipo", que tiene ciertas propiedades y comportamiento con valores definido. Luego, se crean copias de ese prototipo, y no queda relación desde el prototipo hacia su copia.
+* JavaScript (ECMAScript) está orientado a prototipos.
+* Todo objeto tiene a algo como prototipo. Si le pedís algo y no lo tiene, se lo pide al prototipo.
+* La propiedad `objeto.__proto__` devuelve de qué es prototipo. Dicha propiedad se puede modificar para que nuestro objeto entienda más mensajes.
+* En JavaScript, los objetos se crean con sintaxis Json, y tanto los métodos como las propiedades se almacenan en los slots del mismo. Por ejemplo:
+```
+      nuevoObjeto = {
+          nuevaPropiedad : "pepe",
+          nuevoMetodo : function() {
+              return this.nuevaPropiedad;
+          }
+      };
+```
+## Funciones constructoras y .prototype
+
+* Podemos definir funciones constructoras como:
+```
+function Auto(marca, modelo){
+    this.marca = marca;
+    this.modelo = modelo;
+}
+```
+* Para crear un objeto con esa función, se hace `const auto1 = new Auto("Toyota", "Corolla")`
+* ¿Cómo hacemos para que todos los objetos creados con esa función constructora, se creen en base a un prototipo que nosotros definimos?
+* La función constructora tiene una propiedad `.prototype` que dice qué objeto va a usar como prototipo para crear el nuevo. Por defecto está vacío, pero podemos agregarle propiedades nosotros. Por ejemplo:
+  ```
+  Auto.prototype.getMarcaYModelo = function () {
+      return `${this.marca} y ${this.modelo}`;
+  }
+  ```
+* Ahora, cuando creamos un auto como por ejemplo: `const auto2 = new Auto("FIAT", "Palio")`
+* auto2 tiene como prototipo a un objeto que conoce el método `getMarcaYModelo`, por lo que auto2 también lo entiende. De hecho, cualquier objeto creado con la función constructora definida lo va a entender, porque .prototype es una propiedad de la función constructora. Esto incluye a `auto1`, creado antes de modificar `.prototype`, ya que `.__proto__` en auto1 es un puntero al prototipo guardado en `.prototype`.
+
