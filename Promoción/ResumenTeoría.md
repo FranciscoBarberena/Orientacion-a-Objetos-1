@@ -138,7 +138,7 @@
 
 ## Polimorfismo
 
-* Objetos de distintas clases son polimórficos con respecto a un mensaje, si todos lo entienden, aun cuando cada uno lo implemente de un modo diferente.
+* Objetos de distintas clases son polimórficos con respecto a un mensaje, si todos lo entienden, aún cuando cada uno lo implemente de un modo diferente.
 * Polimorfismo implica:
     * Un mismo mensaje se puede enviar a objetos de distinta clase.
     * Objetos de distinta clase “podrían” ejecutar métodos diferentes en respuesta a un mismo mensaje. En la práctica esto se ve como 2 métodos con la misma firma y distinto código.
@@ -394,3 +394,55 @@ function Auto(marca, modelo){
     * B contiene objetos de clase A (no es simplemente que los conoce. La clase A debe depender de los datos de B para existir)
     * B tiene los datos para inicializar objetos A (no necesita que se los pasen por parámetro)
 
+### Polimorfismo
+
+* Cuando el comportamiento varía según el tipo, asigne la responsabilidad a los tipos/las clases para las que varía el comportamiento.
+* Esto nos permite sustituir objetos que tienen idéntica interfaz.
+
+### "No hables con extraños"
+
+* Evite diseñar objetos que recorren largos caminos de estructura y envían mensajes (hablan) a objetos distantes o indirectos (extraños).
+* Dentro de un método de una clase, solo se deberían enviar mensajes a:
+    * Self / this.
+    * Un parámetro del método.
+    * Un objeto asociado a this.
+    * Un miembro de una colección que sea atributo de this.
+    * Un objeto creado dentro del método.
+
+## Heurísticas para diseño ágil orientado a objetos (S.O.L.I.D)
+
+* Son principios relacionados a las heurísticas previamente mencionadas. Promueven alta cohesión y bajo acoplamiento.
+
+### S. Single-Responsibility Principle
+
+* Una clase debería ser responsable de únicamente una tarea, y ser modificada por una sola razón (alta cohesión).
+* El resto de los principios vuelven de alguna forma a este.
+
+### O. Open-Closed Principle
+
+* Entidades de software (clases, módulos, funciones, etc.) deberían ser “abiertas” para extensión, y “cerradas” para modificación.
+* Que sean abiertas a extensión significa que es posible añadirles nuevas funcionalidades sin complicaciones.
+* Que sean cerradas a modificación significa que, al añadir una nueva funcionalidad, no se debe cambiar el diseño existente.
+* Este principio nos da las siguientes prácticas que usamos en OO1:
+    * "Todas las variables de instancia deben ser privadas"
+    * "Deben evitarse las variables globales"
+    * "Deben evitarse variables de instancia que sirvan como identificadores de tipo"
+
+### L. Liskov Substitution Principle
+
+* Ya discutido en la sección "La prueba "es-un" y el principio de sustitución"
+* Si un programa utiliza una clase (clase A), y ésta es extendida (clases B, C, D, etc…) el programa tiene que poder utilizar cualquiera de sus subclases y seguir siendo válido.
+
+### I. Interface-Segregation Principle
+
+* Las clases no deberían verse forzadas a depender de interfaces que no utilizan. Cuando creamos interfaces (protocolos) para definir comportamientos, las clases que las implementan, no deben estar forzadas a incluir métodos que no va a utilizar.
+
+### D. Dependency-Inversion Principle
+
+* Los módulos de alto nivel de abstracción no deben depender de los de bajo nivel.
+* Las abstracciones no deben depender de detalles. Los detalles deben depender de las abstracciones
+* Términos:
+    * **Módulos de alto nivel:** se refieren a los objetos que definen qué es y qué hace el sistema.
+    * **Módulos de bajo nivel:** no están directamente relacionados con la lógica de negocio del programa (no definen el dominio). Por ejemplo, el mecanismo de persistencia o el acceso a red.
+    * **Abstracciones:** se refieren a protocolos (o interfaces) o clases abstractas.
+    * **Detalles:** son las implementaciones concretas, (cuál mecanismo de persistencia, etc).
