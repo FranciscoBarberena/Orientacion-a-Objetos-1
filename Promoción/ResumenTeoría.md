@@ -104,11 +104,9 @@
     * Se puede definir un método equals, que nos dice que si la variable de instancia "DNI" de una persona X es igual a la variable de instancia DNI de una persona Y, entonces el método equals devuelve true.
     * Ambos objetos son "iguales", pero su identidad sigue siendo distinta.
 
-# Diseño (TO-DO)
-
 # Relaciones objetosas
 
-## ¿Qué significa que un objeto conoce a otro?
+## ¿Qué significa que un objeto conozca a otro?
 
 * Tiene una referencia en una variable de instancia (relación duradera)
 * Le llega una referencia como parámetro (relación temporal)
@@ -307,7 +305,7 @@ function Auto(marca, modelo){
 ```
 * Para crear un objeto con esa función, se hace `const auto1 = new Auto("Toyota", "Corolla")`
 * ¿Cómo hacemos para que todos los objetos creados con esa función constructora, se creen en base a un prototipo que nosotros definimos?
-* La función constructora tiene una propiedad `.prototype` que dice qué objeto va a usar como prototipo para crear el nuevo. Por defecto está vacío, pero podemos agregarle propiedades nosotros. Por ejemplo:
+* La función constructora tiene una propiedad `.prototype` que dice qué objeto va a usar como prototipo para crear la nueva instancia. Por defecto está vacío, pero podemos agregarle propiedades nosotros. Por ejemplo:
   ```
   Auto.prototype.getMarcaYModelo = function () {
       return `${this.marca} y ${this.modelo}`;
@@ -315,6 +313,25 @@ function Auto(marca, modelo){
   ```
 * Ahora, cuando creamos un auto como por ejemplo: `const auto2 = new Auto("FIAT", "Palio")`
 * auto2 tiene como prototipo a un objeto que conoce el método `getMarcaYModelo`, por lo que auto2 también lo entiende. De hecho, cualquier objeto creado con la función constructora definida lo va a entender, porque .prototype es una propiedad de la función constructora. Esto incluye a `auto1`, creado antes de modificar `.prototype`, ya que `.__proto__` en auto1 es un puntero al prototipo guardado en `.prototype`.
+
+# Value Objects
+
+* Son instancias que tienen ciertas características especiales
+
+## Características
+
+* Son inmutables, es decir, el valor de sus atributos no cambia.
+* No tienen identificador. Si son iguales, eso implica que todos sus atributos coinciden.
+
+## Implementación
+
+* Todas sus variables de instancia se declaran con *final*.
+* El constructor recibe todos sus atributos (pueden realizarse validaciones de parámetros).
+* Como son inmutables, no se definen *setters*
+
+## Ejemplos
+
+* Moneda, Rango de fechas, Dirección, Coordenadas GPS, email, etc.
 
 # Diseño
 
@@ -351,7 +368,29 @@ function Auto(marca, modelo){
 |  A es una transacción relacionada con otra transacción B |  Pago - Compra |
 |  A es dueño de B |  Cliente - Carrito |
 
+## Heurísticas para asignación de responsabilidades
 
+### Responsabilidades de un objeto
 
+* Hacer
+    * Hacer algo por sí mismo
+    * Iniciar una acción en otros objetos
+    * Controlar o coordinar actividades de otros objetos
+* Conocer (para hacer)
+    * Conocer sus datos privados encapsulados
+    * Conocer sus objetos relacionados
+    * Conocer cosas derivables o calculables
+* Usamos las heurísticas para ver cuáles de esas responsabilidades le asignamos a cada objeto.
 
+### Experto
+
+* Es una heurística que nos dice que deberíamos asignarle una responsabilidad a aquel objeto que tiene la información necesaria para realizar dicha responsabilidad.
+* Puede suceder que el experto necesita información de otros objetos que conoce. En ese caso, es un experto en información "parcial".
+
+### Creador
+
+* Nos dice que una clase B debería tener la responsabilidad de crear instancias de una clase A cuando:
+    * B es el único que usa objetos de clase A (ningún otro sabe de estos objetos).
+    * B contiene objetos de clase A (no es simplemente que los conoce. La clase A debe depender de los datos de B para existir)
+    * B tiene los datos para inicializar objetos A (no necesita que se los pasen por parámetro)
 
