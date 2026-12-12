@@ -391,7 +391,7 @@ function Auto(marca, modelo){
 
 * Nos dice que una clase B debería tener la responsabilidad de crear instancias de una clase A cuando:
     * B es el único que usa objetos de clase A (ningún otro sabe de estos objetos).
-    * B contiene objetos de clase A (no es simplemente que los conoce. los objetos A existen como parte de B y no tienen sentido fuera de él).df
+    * B contiene objetos de clase A (no es simplemente que los conoce. los objetos A existen como parte de B y no tienen sentido fuera de él).
     * B tiene los datos para inicializar objetos A (no necesita que se los pasen por parámetro)
 
 ### Polimorfismo
