@@ -7,8 +7,10 @@
 
 ## Promoción
 
-* [Resumen de la teoría.](https://github.com/FranciscoBarberena/Orientacion-a-Objetos-1/blob/main/Promoci%C3%B3n/ResumenTeor%C3%ADa.md)
-* [Flashcards para estudiar](https://github.com/FranciscoBarberena/Orientacion-a-Objetos-1/tree/main/Promoci%C3%B3n) (más información en el `README.md` del link).
+* En la [carpeta de promoción](https://github.com/FranciscoBarberena/Orientacion-a-Objetos-1/tree/main/Promoci%C3%B3n) está la siguiente información: 
+    * Formato del examen de promoción (lo que me tomaron a mí).
+    * Resumen de la teoría.
+    * Flashcards para estudiar (más información en el `README.md` del link).
 
 ## Material
 
